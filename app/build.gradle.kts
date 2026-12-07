@@ -14,7 +14,7 @@ android {
         applicationId = "com.alphabeat.daw.swaggalab"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
+        versionCode = 13
         versionName = "2.3.0-qa"
         buildConfigField("String", "SWAGGA_OAUTH_CLIENT_ID", "\"$swaggaOAuthClientId\"")
     }
