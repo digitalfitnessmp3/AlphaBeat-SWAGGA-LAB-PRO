@@ -2,7 +2,11 @@ plugins {
     id("com.android.application")
 }
 
+val swaggaOAuthClientId = providers.gradleProperty("SWAGGA_OAUTH_CLIENT_ID").orElse("").get()
+require(swaggaOAuthClientId.isEmpty() || swaggaOAuthClientId.matches(Regex("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"))) { "Invalid SWAGGA OAuth public client ID" }
+
 android {
+    buildFeatures { buildConfig = true }
     namespace = "com.alphabeat.daw"
     compileSdk = 36
 
@@ -10,8 +14,9 @@ android {
         applicationId = "com.alphabeat.daw.swaggalab"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "2.2.1"
+        versionCode = 12
+        versionName = "2.3.0-qa"
+        buildConfigField("String", "SWAGGA_OAUTH_CLIENT_ID", "\"$swaggaOAuthClientId\"")
     }
 
 
