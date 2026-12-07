@@ -102,6 +102,16 @@ public final class MainActivity extends Activity {
     }
 
 
+    private void showSwaggaIdentity() {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("ALPHABEAT ID")
+                .setMessage("Collegamento facoltativo. Il mixer resta disponibile offline. Il registro conta un solo account; nessun brano viene inviato per il collegamento.")
+                .setPositiveButton("COLLEGA", (d, w) -> SwaggaIdentityActivity.start(this, false))
+                .setNeutralButton("SCOLLEGA", (d, w) -> SwaggaIdentityActivity.start(this, true))
+                .setNegativeButton("ANNULLA", null)
+                .show();
+    }
+
     private void showSwaggaSetup() {
         final int[] bpmValues = {128, 140, 150, 160, 180};
         final int[] pendingBpm = {selectedTargetBpm};
@@ -164,6 +174,7 @@ public final class MainActivity extends Activity {
         new android.app.AlertDialog.Builder(this)
                 .setTitle("SWAGGA LAB PRO - SETUP")
                 .setView(layout)
+                .setNeutralButton("ALPHABEAT ID", (dialog, which) -> showSwaggaIdentity())
                 .setNegativeButton("ANNULLA", null)
                 .setPositiveButton("SALVA", (dialog, which) -> {
                     setMasterVolume(volume.getProgress() / 100f);
