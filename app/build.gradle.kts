@@ -2,7 +2,7 @@ plugins {
     id("com.android.application")
 }
 
-val swaggaOAuthClientId = providers.gradleProperty("SWAGGA_OAUTH_CLIENT_ID").orElse("").get()
+val swaggaOAuthClientId = providers.gradleProperty("SWAGGA_OAUTH_CLIENT_ID").orElse("fdc2399b-30f8-40a2-a34d-76b2fd22a098").get()
 require(swaggaOAuthClientId.isEmpty() || swaggaOAuthClientId.matches(Regex("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"))) { "Invalid SWAGGA OAuth public client ID" }
 
 android {
